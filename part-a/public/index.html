@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zeerostock – Inventory Search</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #f4f6f9;
+        color: #222;
+        min-height: 100vh;
+      }
+
+      /* ---- header ---- */
+      header {
+        background: #1a1a2e;
+        color: #fff;
+        padding: 18px 32px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      header h1 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+
+      header span {
+        background: #e94560;
+        color: #fff;
+        font-size: 0.65rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .sub {
+        margin-left: auto;
+        font-size: 0.8rem;
+        opacity: 0.6;
+      }
+
+      /* ---- main layout ---- */
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 32px 16px;
+      }
+
+      /* ---- search panel ---- */
+      .search-panel {
+        background: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.07);
+        margin-bottom: 28px;
+      }
+
+      .search-panel h2 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 18px;
+        color: #444;
+      }
+
+      .filters {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr auto;
+        gap: 12px;
+        align-items: end;
+      }
+
+      @media (max-width: 700px) {
+        .filters {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .filters button {
+          grid-column: span 2;
+        }
+      }
+
+      label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #666;
+        margin-bottom: 5px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 9px 12px;
+        border: 1.5px solid #dde1e7;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        outline: none;
+        transition: border-color 0.2s;
+        background: #fafafa;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #1a1a2e;
+        background: #fff;
+      }
+
+      button.search-btn {
+        padding: 10px 22px;
+        background: #1a1a2e;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+        height: 40px;
+        white-space: nowrap;
+      }
+
+      button.search-btn:hover {
+        background: #e94560;
+      }
+
+      button.clear-btn {
+        background: transparent;
+        border: 1.5px solid #dde1e7;
+        color: #666;
+        padding: 9px 14px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        height: 40px;
+        transition: 0.2s;
+      }
+
+      button.clear-btn:hover {
+        border-color: #e94560;
+        color: #e94560;
+      }
+
+      .btn-group {
+        display: flex;
+        gap: 8px;
+      }
+
+      /* ---- error banner ---- */
+      .error-banner {
+        background: #fff0f0;
+        border: 1px solid #f5c6cb;
+        color: #c0392b;
+        padding: 10px 16px;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        margin-bottom: 16px;
+        display: none;
+      }
+
+      .error-banner.visible {
+        display: block;
+      }
+
+      /* ---- results header ---- */
+      .results-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+        font-size: 0.85rem;
+        color: #666;
+      }
+
+      .count-badge {
+        background: #1a1a2e;
+        color: #fff;
+        padding: 3px 10px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      /* ---- results table ---- */
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      thead {
+        background: #1a1a2e;
+        color: #fff;
+      }
+
+      thead th {
+        padding: 13px 16px;
+        text-align: left;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+
+      tbody tr {
+        border-bottom: 1px solid #f0f0f0;
+        transition: background 0.15s;
+      }
+
+      tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      tbody tr:hover {
+        background: #f8f9ff;
+      }
+
+      tbody td {
+        padding: 12px 16px;
+        font-size: 0.88rem;
+      }
+
+      .cat-pill {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 20px;
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+
+      .cat-electronics {
+        background: #e8f4fd;
+        color: #1a73e8;
+      }
+
+      .cat-furniture {
+        background: #fef9e7;
+        color: #d68910;
+      }
+
+      .cat-office {
+        background: #eafaf1;
+        color: #27ae60;
+      }
+
+      .cat-industrial {
+        background: #fdf2f8;
+        color: #8e44ad;
+      }
+
+      .cat-clothing {
+        background: #fdebd0;
+        color: #ca6f1e;
+      }
+
+      /* ---- empty / loading states ---- */
+      .state-box {
+        text-align: center;
+        padding: 60px 20px;
+        color: #aaa;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+      }
+
+      .state-box .icon {
+        font-size: 3rem;
+        margin-bottom: 12px;
+      }
+
+      .state-box p {
+        font-size: 0.95rem;
+      }
+
+      .loading {
+        display: none;
+      }
+
+      .loading.visible {
+        display: block;
+      }
+
+      #results-section {
+        display: none;
+      }
+
+      #results-section.visible {
+        display: block;
+      }
+
+      /* spinner */
+      .spinner {
+        width: 36px;
+        height: 36px;
+        border: 4px solid #f0f0f0;
+        border-top: 4px solid #1a1a2e;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin: 40px auto 16px;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      footer {
+        text-align: center;
+        padding: 24px;
+        font-size: 0.78rem;
+        color: #aaa;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div>
+        <h1>Zeerostock <span>Surplus</span></h1>
+      </div>
+      <div class="sub">Inventory Search · by Mohanlal</div>
+    </header>
+
+    <main>
+      <div class="search-panel">
+        <h2>🔍 Search Surplus Inventory</h2>
+        <div class="filters">
+          <div>
+            <label for="q">Product Name</label>
+            <input type="text" id="q" placeholder="e.g. keyboard, gloves…" />
+          </div>
+          <div>
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+          <div>
+            <label for="minPrice">Min Price (₹)</label>
+            <input type="number" id="minPrice" placeholder="0" min="0" />
+          </div>
+          <div>
+            <label for="maxPrice">Max Price (₹)</label>
+            <input type="number" id="maxPrice" placeholder="99999" min="0" />
+          </div>
+          <div class="btn-group">
+            <button class="search-btn" onclick="doSearch()">Search</button>
+            <button class="clear-btn" onclick="clearAll()">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="error-banner" id="errorBanner"></div>
+
+      <div class="loading" id="loadingBox">
+        <div class="spinner"></div>
+        <p style="text-align: center; color: #999; font-size: 0.85rem">
+          Searching inventory…
+        </p>
+      </div>
+
+      <div id="results-section">
+        <div class="results-meta">
+          <div>Showing results for your filters</div>
+          <div class="count-badge" id="countBadge">0 items</div>
+        </div>
+        <div class="table-wrap" id="tableWrap"></div>
+      </div>
+    </main>
+
+    <footer>
+      Zeerostock Surplus Marketplace · Assignment Part A · Mohanlal
+    </footer>
+
+    <script>
+      // load categories on page ready
+      window.addEventListener("DOMContentLoaded", async () => {
+        try {
+          const res = await fetch("/categories");
+          const cats = await res.json();
+          const select = document.getElementById("category");
+          cats.forEach((c) => {
+            const opt = document.createElement("option");
+            opt.value = c;
+            opt.textContent = c;
+            select.appendChild(opt);
+          });
+        } catch (e) {
+          console.error("Failed to load categories", e);
+        }
+
+        // run a default "show all" on load
+        doSearch();
+      });
+
+      // also search on Enter key
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") doSearch();
+      });
+
+      async function doSearch() {
+        const q = document.getElementById("q").value.trim();
+        const category = document.getElementById("category").value;
+        const minPrice = document.getElementById("minPrice").value.trim();
+        const maxPrice = document.getElementById("maxPrice").value.trim();
+
+        hideError();
+        showLoading(true);
+        document.getElementById("results-section").classList.remove("visible");
+
+        // basic client-side validation before hitting server
+        if (
+          minPrice &&
+          maxPrice &&
+          parseFloat(minPrice) > parseFloat(maxPrice)
+        ) {
+          showError("Min price cannot be greater than max price.");
+          showLoading(false);
+          return;
+        }
+
+        // const url = `/search?q=${q}&category=${category}&minPrice=${minPrice}&maxPrice=${maxPrice}`
+        const params = new URLSearchParams();
+        if (q) params.set("q", q);
+        if (category) params.set("category", category);
+        if (minPrice) params.set("minPrice", minPrice);
+        if (maxPrice) params.set("maxPrice", maxPrice);
+        // console.log(params.toString())
+
+        try {
+          const res = await fetch(`/search?${params.toString()}`);
+          // console.log(res)
+          const data = await res.json();
+
+          if (!res.ok) {
+            showError(data.error || "Something went wrong.");
+            showLoading(false);
+            return;
+          }
+
+          renderResults(data);
+        } catch (err) {
+          showError("Could not reach the server. Please try again.");
+        } finally {
+          showLoading(false);
+        }
+      }
+
+      function renderResults({ count, results }) {
+        const section = document.getElementById("results-section");
+        const wrap = document.getElementById("tableWrap");
+        const badge = document.getElementById("countBadge");
+
+        badge.textContent = `${count} item${count !== 1 ? "s" : ""}`;
+        section.classList.add("visible");
+
+        if (count === 0) {
+          wrap.innerHTML = `
+            <div class="state-box">
+              <div class="icon">📭</div>
+              <p>No results found. Try adjusting your filters.</p>
+            </div>`;
+          return;
+        }
+
+        const catClass = (cat) => {
+          const map = {
+            Electronics: "cat-electronics",
+            Furniture: "cat-furniture",
+            "Office Supplies": "cat-office",
+            Industrial: "cat-industrial",
+            Clothing: "cat-clothing",
+          };
+          return map[cat] || "";
+        };
+
+        const rows = results
+          .map(
+            (item) => `
+          <tr>
+            <td><strong>${item.product_name}</strong></td>
+            <td><span class="cat-pill ${catClass(item.category)}">${item.category}</span></td>
+            <td>₹${item.price.toLocaleString("en-IN")}</td>
+            <td>${item.quantity.toLocaleString("en-IN")}</td>
+            <td>${item.supplier}</td>
+          </tr>`,
+          )
+          .join("");
+
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Qty Available</th>
+                <th>Supplier</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>`;
+      }
+
+      function clearAll() {
+        document.getElementById("q").value = "";
+        document.getElementById("category").value = "";
+        document.getElementById("minPrice").value = "";
+        document.getElementById("maxPrice").value = "";
+        hideError();
+        doSearch();
+      }
+
+      function showLoading(v) {
+        document.getElementById("loadingBox").classList.toggle("visible", v);
+      }
+      function showError(msg) {
+        const el = document.getElementById("errorBanner");
+        el.textContent = msg;
+        el.classList.add("visible");
+      }
+      function hideError() {
+        document.getElementById("errorBanner").classList.remove("visible");
+      }
+    </script>
+  </body>
+</html>

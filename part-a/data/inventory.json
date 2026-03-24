@@ -1,0 +1,114 @@
+[
+  {
+    "id": 1,
+    "product_name": "Wireless Keyboard Logitech MK270",
+    "category": "Electronics",
+    "price": 1299,
+    "quantity": 45,
+    "supplier": "TechMart Surplus"
+  },
+  {
+    "id": 2,
+    "product_name": "USB-C Hub 7-in-1",
+    "category": "Electronics",
+    "price": 899,
+    "quantity": 120,
+    "supplier": "DigitalEdge Wholesale"
+  },
+  {
+    "id": 3,
+    "product_name": "Office Chair Ergonomic Mesh",
+    "category": "Furniture",
+    "price": 5499,
+    "quantity": 18,
+    "supplier": "WorkSpace Surplus"
+  },
+  {
+    "id": 4,
+    "product_name": "A4 Copier Paper 500 Sheets",
+    "category": "Office Supplies",
+    "price": 249,
+    "quantity": 300,
+    "supplier": "PaperWorks India"
+  },
+  {
+    "id": 5,
+    "product_name": "Mechanical Pencil Set 12pc",
+    "category": "Office Supplies",
+    "price": 149,
+    "quantity": 500,
+    "supplier": "PaperWorks India"
+  },
+  {
+    "id": 6,
+    "product_name": "Standing Desk Electric 140cm",
+    "category": "Furniture",
+    "price": 14999,
+    "quantity": 8,
+    "supplier": "WorkSpace Surplus"
+  },
+  {
+    "id": 7,
+    "product_name": "Safety Gloves Nitrile Box 100",
+    "category": "Industrial",
+    "price": 599,
+    "quantity": 200,
+    "supplier": "SafetyFirst Bulk"
+  },
+  {
+    "id": 8,
+    "product_name": "Cotton T-Shirt White XL Bulk",
+    "category": "Clothing",
+    "price": 199,
+    "quantity": 1000,
+    "supplier": "FabricHub Exports"
+  },
+  {
+    "id": 9,
+    "product_name": "LED Desk Lamp 12W",
+    "category": "Electronics",
+    "price": 649,
+    "quantity": 75,
+    "supplier": "TechMart Surplus"
+  },
+  {
+    "id": 10,
+    "product_name": "Industrial Safety Helmet",
+    "category": "Industrial",
+    "price": 349,
+    "quantity": 150,
+    "supplier": "SafetyFirst Bulk"
+  },
+  {
+    "id": 11,
+    "product_name": "Wireless Mouse Bluetooth",
+    "category": "Electronics",
+    "price": 549,
+    "quantity": 90,
+    "supplier": "DigitalEdge Wholesale"
+  },
+  {
+    "id": 12,
+    "product_name": "Denim Jeans Surplus Lot 32W",
+    "category": "Clothing",
+    "price": 499,
+    "quantity": 400,
+    "supplier": "FabricHub Exports"
+  },
+  {
+    "id": 13,
+    "product_name": "Whiteboard Magnetic 4x3 ft",
+    "category": "Office Supplies",
+    "price": 1899,
+    "quantity": 30,
+    "supplier": "WorkSpace Surplus"
+  },
+  {
+    "id": 14,
+    "product_name": "High Visibility Jacket Yellow",
+    "category": "Industrial",
+    "price": 299,
+    "quantity": 250,
+    "supplier": "SafetyFirst Bulk"
+  }
+]
